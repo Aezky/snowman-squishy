@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>雪人捏捏乐</title>
+<style>body{margin:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(#bfe3ff,#eef7ff);font-family:sans-serif;overflow:hidden}
+#snowman{font-size:180px;cursor:pointer;transition:transform .15s;user-select:none;-webkit-tap-highlight-color:transparent}
+#snowman:active{transform:scale(.82,.7)}
+p{color:#456} #count{font-size:24px;color:#234}</style></head>
+<body><div id="count">捏了 0 次</div><div id="snowman">⛄</div><p>点一点、捏一捏，解压一下</p>
+<script>let n=0;const s=document.getElementById('snowman'),c=document.getElementById('count');
+s.addEventListener('pointerdown',()=>{n++;c.textContent='捏了 '+n+' 次';s.style.transform='scale(.8,.68) rotate('+(Math.random()*10-5)+'deg)';
+if(navigator.vibrate)navigator.vibrate(15);setTimeout(()=>s.style.transform='',160);
+const f=document.createElement('div');f.textContent='❄';f.style.cssText='position:fixed;font-size:28px;pointer-events:none;left:'+(40+Math.random()*20)+'vw;top:35vh;transition:all .8s';document.body.appendChild(f);
+requestAnimationFrame(()=>{f.style.transform='translateY(-120px)';f.style.opacity='0'});setTimeout(()=>f.remove(),850)});</script>
+</body></html>
